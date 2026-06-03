@@ -17,21 +17,27 @@ A stunning, modern 3D volumetric Tetris game with vibrant neon visuals, advanced
 
 ## 🎯 How to Play
 
-### Controls
+### On-Screen Controls
 
-**Keyboard:**
-- `←` / `→` - Move pieces left/right
-- `↑` - Rotate piece
-- `↓` - Soft drop (faster descent)
-- `SPACE` - Hard drop (instant place)
-- `C` or `SHIFT` - Hold piece
+**Game Canvas Area:**
+- **Swipe Left/Right** - Move pieces left or right
+- **Double-Tap** - Rotate piece
+- **Drag Down** - Soft drop (faster descent)
+- **Tap DROP Button** - Hard drop (instant place)
+- **Tap HOLD Button** - Save current piece for later
 
-**Mobile:**
-- Swipe left/right on canvas to move
-- Double-tap to rotate
-- Drag down to soft drop
-- Tap DROP button for hard drop
-- Tap HOLD button to save piece
+**Mobile Control Panel:**
+- **← Arrow** - Move left
+- **→ Arrow** - Move right
+- **↻ Rotate** - Spin piece
+- **HOLD** - Store piece
+- **DROP** - Place piece instantly
+
+**Hub Menu Buttons:**
+- **PLAY GAME** - Start new game
+- **Difficulty Level** - Select game speed (Easy, Normal, Hard, Harder)
+- **Theme Selection** - Choose visual style
+- **MANUAL COGNITION** - View gameplay instructions
 
 ## 🚀 Getting Started
 
@@ -94,7 +100,7 @@ This project demonstrates:
 - Canvas rendering and 2D graphics
 - Game loop architecture
 - Collision detection
-- Event handling (keyboard, touch, mouse)
+- Event handling (touch and tap gestures)
 - Web Audio API
 - Responsive web design
 - State management in games

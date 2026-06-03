@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tetris 3D - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(15, 20, 40, 0.8);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #00ffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #ff00ff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #00ff00;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #00ffff;
+            font-weight: 600;
+        }
+
+        code {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 4px solid #00ffff;
+            padding: 12px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .control-panel {
+            background: rgba(255, 0, 0, 0.05);
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group strong {
+            color: #ff0000;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tech-item strong {
+            color: #ff00ff;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .theme-item {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .theme-plasma {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            color: #000;
+        }
+
+        .theme-grid-style {
+            background: linear-gradient(135deg, #00ff00, #00ffff);
+            color: #000;
+        }
+
+        .theme-volcano {
+            background: linear-gradient(135deg, #ff6600, #ff0000);
+            color: #fff;
+        }
+
+        .theme-classic {
+            background: linear-gradient(135deg, #0000ff, #ffff00);
+            color: #000;
+        }
+
+        .theme-mono {
+            background: linear-gradient(135deg, #999, #333);
+            color: #fff;
+        }
+
+        .theme-royal {
+            background: linear-gradient(135deg, #9900ff, #0066ff);
+            color: #fff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(0, 255, 255, 0.3);
+            color: #00ffff;
+            font-size: 0.95em;
+        }
+
+        .author {
+            font-style: italic;
+            color: #ff00ff;
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .tech-stack {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">🎮</span> Neon Tetris 3D</h1>
+        <p style="font-size: 1.1em; color: #ff00ff; margin-bottom: 30px;">
+            A stunning, modern 3D volumetric Tetris game with vibrant neon visuals, advanced animations, and multiple gameplay themes. Built with vanilla HTML, CSS (Tailwind), and JavaScript.
+        </p>
+
+        <!-- Features Section -->
+        <div class="section">
+            <h2><span class="emoji">🎮</span> Features</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <strong>Multiple Game Modes:</strong> 4 difficulty levels (Easy, Normal, Hard, Harder)
+                </div>
+                <div class="feature-item">
+                    <strong>6 Unique Themes:</strong> Live pulsing themes (Plasma, Grid, Volcano) and Classic static themes (Classic, Mono, Royal)
+                </div>
+                <div class="feature-item">
+                    <strong>3D Volumetric Graphics:</strong> Advanced bevel shading and glowing effects
+                </div>
+                <div class="feature-item">
+                    <strong>Full Mobile Support:</strong> Touch swipe controls and responsive design
+                </div>
+                <div class="feature-item">
+                    <strong>Sound Design:</strong> Dynamic audio synthesis with game feedback
+                </div>
+                <div class="feature-item">
+                    <strong>Hold Mechanics:</strong> Save and swap pieces with the hold system
+                </div>
+                <div class="feature-item">
+                    <strong>Ghost Piece:</strong> Visual preview of piece landing position
+                </div>
+                <div class="feature-item">
+                    <strong>Smooth Animations:</strong> Loading sequence, transitions, and interactive UI
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Play Section -->
+        <div class="section">
+            <h2><span class="emoji">🎯</span> How to Play</h2>
+
+            <h3>On-Screen Controls</h3>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <strong style="color: #00ffff;">Game Canvas Area:</strong>
+                    <ul>
+                        <li><strong>Swipe Left/Right</strong> - Move pieces left or right</li>
+                        <li><strong>Double-Tap</strong> - Rotate piece</li>
+                        <li><strong>Drag Down</strong> - Soft drop (faster descent)</li>
+                        <li><strong>Tap DROP Button</strong> - Hard drop (instant place)</li>
+                        <li><strong>Tap HOLD Button</strong> - Save current piece for later</li>
+                    </ul>
+                </div>
+
+                <div class="control-group">
+                    <strong style="color: #00ff00;">Mobile Control Panel:</strong>
+                    <ul>
+                        <li><strong>← Arrow</strong> - Move left</li>
+                        <li><strong>→ Arrow</strong> - Move right</li>
+                        <li><strong>↻ Rotate</strong> - Spin piece</li>
+                        <li><strong>HOLD</strong> - Store piece</li>
+                        <li><strong>DROP</strong> - Place piece instantly</li>
+                    </ul>
+                </div>
+
+                <div class="control-group">
+                    <strong style="color: #ff00ff;">Hub Menu Buttons:</strong>
+                    <ul>
+                        <li><strong>PLAY GAME</strong> - Start new game</li>
+                        <li><strong>Difficulty Level</strong> - Select game speed (Easy, Normal, Hard, Harder)</li>
+                        <li><strong>Theme Selection</strong> - Choose visual style</li>
+                        <li><strong>MANUAL COGNITION</strong> - View gameplay instructions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Getting Started Section -->
+        <div class="section">
+            <h2><span class="emoji">🚀</span> Getting Started</h2>
+            <ol>
+                <li>Clone the repository:
+                    <pre>git clone https://github.com/divinewisdom225/Neon-tetris-.git
+cd Neon-tetris-</pre>
+                </li>
+                <li>Open <code>index.html</code> in your web browser</li>
+            </ol>
+            <p style="color: #00ff00; font-weight: 600;">That's it! No build process or dependencies required.</p>
+        </div>
+
+        <!-- Gameplay Mechanics Section -->
+        <div class="section">
+            <h2><span class="emoji">📋</span> Gameplay Mechanics</h2>
+            <ul>
+                <li><strong>Clearing Lines:</strong> Remove complete horizontal lines to earn points</li>
+                <li><strong>Scoring:</strong> Points increase based on number of lines cleared simultaneously</li>
+                <li><strong>Levels:</strong> Game speed increases with each level progression</li>
+                <li><strong>Hold System:</strong> Store one piece for later use</li>
+                <li><strong>Ghost Preview:</strong> See where your piece will land before placing it</li>
+            </ul>
+        </div>
+
+        <!-- Themes Section -->
+        <div class="section">
+            <h2><span class="emoji">🎨</span> Themes</h2>
+
+            <h3>Live Themes (Animated)</h3>
+            <div class="theme-grid">
+                <div class="theme-item theme-plasma">Plasma</div>
+                <div class="theme-item theme-grid-style">Grid</div>
+                <div class="theme-item theme-volcano">Volcano</div>
+            </div>
+            <p style="margin-top: 15px; color: #ffcc00;">Cyan, magenta, and purple neon effects | Bright neon green and cyan colors | Fiery orange and red palette</p>
+
+            <h3>Classic Themes (Static)</h3>
+            <div class="theme-grid">
+                <div class="theme-item theme-classic">Classic</div>
+                <div class="theme-item theme-mono">Mono</div>
+                <div class="theme-item theme-royal">Royal</div>
+            </div>
+            <p style="margin-top: 15px; color: #ffcc00;">Original Tetris colors | Monochromatic grayscale | Purple and blue gradient palette</p>
+        </div>
+
+        <!-- Technology Stack Section -->
+        <div class="section">
+            <h2><span class="emoji">🏗️</span> Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>HTML5</strong>
+                    <p style="font-size: 0.9em; color: #e0e0e0;">Structure and semantic markup</p>
+                </div>
+                <div class="tech-item">
+                    <strong>CSS3</strong>
+                    <p style="font-size: 0.9em; color: #e0e0e0;">Tailwind CSS for styling</p>
+                </div>
+                <div class="tech-item">
+                    <strong>JavaScript (ES6)</strong>
+                    <p style="font-size: 0.9em; color: #e0e0e0;">Game logic and interactions</p>
+                </div>
+                <div class="tech-item">
+                    <strong>Canvas API</strong>
+                    <p style="font-size: 0.9em; color: #e0e0e0;">High-performance 2D rendering</p>
+                </div>
+                <div class="tech-item">
+                    <strong>Web Audio API</strong>
+                    <p style="font-size: 0.9em; color: #e0e0e0;">Dynamic sound synthesis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customization Section -->
+        <div class="section">
+            <h2><span class="emoji">⚙️</span> Customization</h2>
+            <p>You can customize:</p>
+            <ul>
+                <li><strong>Colors:</strong> Edit the <code>THEMES</code> object in the script</li>
+                <li><strong>Difficulty Speeds:</strong> Adjust <code>SPEED_PRESETS</code> values</li>
+                <li><strong>Grid Size:</strong> Change <code>ROWS</code> and <code>COLS</code> constants</li>
+                <li><strong>Block Size:</strong> Modify <code>CANVAS_SIZE</code> calculation</li>
+            </ul>
+        </div>
+
+        <!-- Browser Support Section -->
+        <div class="section">
+            <h2><span class="emoji">📱</span> Browser Support</h2>
+            <ul>
+                <li>Chrome/Edge 90+</li>
+                <li>Firefox 88+</li>
+                <li>Safari 14+</li>
+                <li>Mobile browsers (iOS Safari, Chrome Mobile)</li>
+            </ul>
+        </div>
+
+        <!-- Learning Resources Section -->
+        <div class="section">
+            <h2><span class="emoji">🎓</span> Learning Resources</h2>
+            <p>This project demonstrates:</p>
+            <ul>
+                <li>Canvas rendering and 2D graphics</li>
+                <li>Game loop architecture</li>
+                <li>Collision detection</li>
+                <li>Event handling (touch and tap gestures)</li>
+                <li>Web Audio API</li>
+                <li>Responsive web design</li>
+                <li>State management in games</li>
+            </ul>
+        </div>
+
+        <!-- License Section -->
+        <div class="section">
+            <h2><span class="emoji">📝</span> License</h2>
+            <p>This project is open source and available for personal and educational use.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="author">
+                <strong>Created By:</strong> Divine Wisdom (DW) - Quantum Systems Lab 2026
+            </div>
+            <p style="margin-top: 20px; font-size: 1.2em;">
+                <strong>Enjoy the game and may your blocks align perfectly!</strong> <span class="emoji">🎮✨</span>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
